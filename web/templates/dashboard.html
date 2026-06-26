@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria — Emotional Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+  <div class="dash-wrapper">
+
+    <!-- top nav -->
+    <header class="dash-header">
+      <div class="dash-brand">
+        <span class="dash-icon">🧠</span>
+        <div>
+          <h1 class="dash-title">Emotional Dashboard</h1>
+          <span class="dash-sub">Aria · Real-time mood analysis</span>
+        </div>
+      </div>
+      <div class="dash-nav">
+        <a href="/" class="dash-nav-btn">💬 Chat</a>
+        <button class="dash-nav-btn" id="refreshBtn">↻ Refresh</button>
+      </div>
+    </header>
+
+    <!-- status bar -->
+    <div class="dash-status-bar">
+      <span id="statusMsg">Loading emotional data...</span>
+      <span id="lastUpdated"></span>
+    </div>
+
+    <!-- main grid -->
+    <main class="dash-grid">
+
+      <!-- left column: scores + dominant -->
+      <section class="dash-card scores-card">
+        <h2 class="card-title">Emotional Scores</h2>
+        <p class="card-sub" id="totalMessages">Based on 0 messages</p>
+
+        <div class="score-bars" id="scoreBars">
+          <!-- injected by JS -->
+        </div>
+
+        <div class="dominant-badge-wrap">
+          <span class="dominant-label">Dominant mood</span>
+          <span class="dominant-badge" id="dominantBadge">—</span>
+        </div>
+      </section>
+
+      <!-- center column: radar chart -->
+      <section class="dash-card chart-card">
+        <h2 class="card-title">Mood Radar</h2>
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="320" height="320" aria-label="Mood radar chart"></canvas>
+        </div>
+      </section>
+
+      <!-- right column: suggestions -->
+      <section class="dash-card suggestions-card">
+        <h2 class="card-title">💡 Suggestions</h2>
+        <p class="card-sub">Personalised steps to help you feel better</p>
+        <ul class="suggestion-list" id="suggestionList">
+          <!-- injected by JS -->
+        </ul>
+      </section>
+
+      <!-- bottom full-width: timeline -->
+      <section class="dash-card timeline-card">
+        <h2 class="card-title">Emotion Timeline</h2>
+        <p class="card-sub">Your mood across recent messages</p>
+        <div class="timeline-wrap" id="timelineWrap">
+          <!-- injected by JS -->
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

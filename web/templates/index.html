@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria - Chat</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="chat-wrapper">
+
+    <!-- top bar -->
+    <header class="chat-header">
+      <div class="bot-avatar" aria-hidden="true">🤖</div>
+      <div class="bot-info">
+        <h1 class="bot-name">Aria</h1>
+        <span class="bot-status" id="statusLabel">Online</span>
+      </div>
+      <div class="header-actions">
+        <!-- voice toggle -->
+        <button class="icon-btn" id="voiceToggleBtn" title="Toggle Aria's voice" aria-label="Toggle voice output" aria-pressed="true">
+          🔊
+        </button>
+        <a href="/dashboard" target="_blank" class="dashboard-btn" title="Open emotional dashboard">
+          🧠 Dashboard
+        </a>
+        <button class="clear-btn" id="clearBtn" title="Clear chat" aria-label="Clear conversation">
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <!-- message list -->
+    <main class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
+      <div class="message bot-message" role="article">
+        <div class="avatar" aria-hidden="true">🤖</div>
+        <div class="bubble">
+          <p>Hey, I'm <strong>Aria</strong>. Talk to me about anything — I'm here.</p>
+          <p>I can chat, answer questions, search the web, do math, and support you emotionally.</p>
+          <p style="margin-top:6px; font-size:0.85em; opacity:0.7;">
+            🎤 Press the mic button to speak &nbsp;·&nbsp; 🔊 Click the speaker to toggle my voice.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- speaking indicator (shown while Aria talks) -->
+    <div class="speaking-bar" id="speakingBar" hidden aria-hidden="true">
+      <div class="speaking-wave">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="speaking-label">Aria is speaking...</span>
+      <button class="stop-speak-btn" id="stopSpeakBtn" title="Stop speaking">■ Stop</button>
+    </div>
+
+    <!-- input bar -->
+    <footer class="chat-input-area">
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <!-- mic button -->
+        <button type="button" class="mic-btn" id="micBtn" title="Hold to speak" aria-label="Voice input">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2H3v2a9 9 0 0 0 8 8.94V23h2v-2.06A9 9 0 0 0 21 12v-2z"/>
+          </svg>
+        </button>
+
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Type or speak... (Enter to send)"
+          rows="1"
+          maxlength="1000"
+          aria-label="Type your message"
+        ></textarea>
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <p class="input-hint">
+        <kbd>Enter</kbd> to send &nbsp;·&nbsp;
+        <kbd>Shift+Enter</kbd> new line &nbsp;·&nbsp;
+        🎤 click mic to speak
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>
